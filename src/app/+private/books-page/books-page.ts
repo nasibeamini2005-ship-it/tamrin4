@@ -13,7 +13,7 @@ export class BooksPage implements OnInit {
   save() {
     this.booksServise.add(this.item);
     this.dataRefresh();
-    this.state='list'
+    this.state='list';
   }
   ngOnInit(): void {
     this.dataRefresh();
@@ -33,7 +33,7 @@ export class BooksPage implements OnInit {
   }
   add() {
     this.state='add';
-    this.booksServise.add({ id: 6, title: 'پایگاه داده', writer: 'محمدرضا کیوان‌پور', publisher: 'پارس رسانه', price: 500000 });
+    this.booksServise.add(this.item );
     this.dataRefresh();
   }
   cancle(){

@@ -1,0 +1,47 @@
+@if (state=='list'){
+<button (click)="add()" class="primary">+</button>
+<table>
+    <thead>
+        <tr>
+            <th>نام</th>
+            <th>نام خانوادگی</th>
+            <th>کدملی</th>
+            <th>تاریخ عضویت</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (item of member; track $index) {
+        <tr>
+            <td>{{item.firstname}}</td>
+            <td>{{item.lastname}}</td>
+            <td> {{item.nationality}}</td>
+            <td>
+                <button class="primary">ویرایش</button>
+                <button class="primary">حذف</button>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
+}
+@else(){
+<form (ngSubmit)="save()">
+     <div>
+        <input [(ngModel)]="item.id" id="id" name="id" type="text" placeholder="شناسه">
+    </div>
+    <div>
+        <input [(ngModel)]="item.id" id="firstname" name="firstname" type="text" placeholder="نام">
+    </div>
+    <div>
+        <input [(ngModel)]="item.id" id="lastname" name="lastname" type="text" placeholder="نام خانوادگی">
+    </div>
+    <div>
+        <input [(ngModel)]="item.id" id="nationality" name="nationality" type="number" placeholder="کدملی">
+    </div>
+    <div></div>
+    <button class="primary" type="submit">تایید</button>
+    <button (click)="cancle()" class="primary" type="button">انصراف</button>
+    <div></div>
+</form>
+}

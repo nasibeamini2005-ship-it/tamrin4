@@ -1,3 +1,4 @@
+@if (state=='list'){
 <button (click)="add()" class="primary">+</button>
 <table>
     <thead>
@@ -12,6 +13,7 @@
     <tbody>
         @for (item of member; track $index) {
         <tr>
+            <td>{{item.id}}</td>
             <td>{{item.firstname}}</td>
             <td>{{item.lastname}}</td>
             <td> {{item.nationality}}</td>
@@ -23,3 +25,24 @@
         }
     </tbody>
 </table>
+}
+@else { <form (ngSubmit)="save()">
+    <div>
+        <input [(ngModel)]="item.id" id="id" name="id" type="text" placeholder="شناسه">
+    </div>
+    <div>
+        <input [(ngModel)]="item.firstname" id="firstname" name="firstname" type="text" placeholder="نام">
+    </div>
+    <div>
+        <input [(ngModel)]="item.lastname" id="lastname" name="lastname" type="text" placeholder="نام خانوادگی">
+    </div>
+    <div>
+        <input [(ngModel)]="item.nationality" id="nationality" name="nationality" type="text" placeholder="کد ملی">
+    </div>
+    <div>
+        <button class="primary" type="submit">تایید</button>
+        <button (click)="cancle()" class="primary" type="button">انصراف</button>
+    </div>
+
+</form>
+}
