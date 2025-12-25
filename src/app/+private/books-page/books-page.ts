@@ -11,40 +11,58 @@ import { FormsModule } from '@angular/forms';
 })
 export class BooksPage implements OnInit {
   save() {
-    this.booksServise.add(this.item);
+    if (this.state == 'add') {
+      this.booksServise.add(this.item);
+
+    }
+    else if (this.state == 'edit') {
+      this.booksServise.edit(this.item);
+    }
+    else if (this.state == 'remove') {
+      this.booksServise.remove(this.item);
+    }
     this.dataRefresh();
-    this.state='list';
+    this.state = 'list';
   }
   ngOnInit(): void {
     this.dataRefresh();
   }
   data: BookItem[] = [];
-  item: BookItem={
-    id:0,
-    title:'',
-    writer:'',
-    publisher:'',
-    price:0
-    }
+  item: BookItem = {
+    title: '',
+    writer: '',
+    publisher: ''
+  }
   booksServise = inject(BooksService);
-  state:string='list';
+  state: string = 'list';
   dataRefresh() {
     this.data = this.booksServise.list();
   }
   add() {
-    this.state='add';
-    this.booksServise.add(this.item );
-    this.dataRefresh();
+    this.state = 'add';
+    this.item = {
+      title: '',
+      writer: '',
+      publisher: '',
+    }
   }
-  cancle(){
-    this.state='list';
+  edit(book: BookItem) {
+    this.item = { ...book };
+    this.state = 'edit';
+  }
+  remove(book: BookItem) {
+    this.item = { ...book };
+    this.state = 'remove';
+  }
+  cancle() {
+    this.state = 'list';
   }
 }
 
 export interface BookItem {
-  id: number;
+  id?: number;
   title: string;
   writer: string;
   publisher: string;
-  price: number;
+  price?: number;
 }

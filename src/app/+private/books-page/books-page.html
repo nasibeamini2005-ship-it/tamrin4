@@ -20,8 +20,8 @@
             <td> {{item.publisher}}</td>
             <td>{{item.price}}</td>
             <td>
-                <button class="primary">ویرایش</button>
-                <button class="primary">حذف</button>
+                <button (click)="edit(item)" class="primary">ویرایش</button>
+                <button (click)="remove(item)" class="primary">حذف</button>
             </td>
         </tr>
         }
@@ -30,26 +30,38 @@
 </table>
 }
 @else() {
-    <form (ngSubmit)="save()">
+@if (state=='remove') {
+<div class="alert">
+    آیا از حذف این کتاب اطمنیان دارید؟
+</div>
+}
+<form (ngSubmit)="save()">
+    <!--@if (state!='edit') {-->
     <div>
-        <input [(ngModel)]="item.id" id="id" name="id" type="text" placeholder="شناسه">
+        <input [disabled]="state=='edit' || state=='remove'" [(ngModel)]="item.id" id="id" name="id" type="text"
+            placeholder="شناسه">
+    </div>
+    <!--}-->
+    <div>
+        <input [disabled]="state=='remove'" [(ngModel)]="item.title" id="title" name="title" type="text"
+            placeholder="عنوان">
     </div>
     <div>
-        <input [(ngModel)]="item.title" id="title" name="title" type="text" placeholder="عنوان">
+        <input [disabled]="state=='remove'" [(ngModel)]="item.writer" id="writer" name="writer" type="text"
+            placeholder="نویسنده">
     </div>
     <div>
-        <input [(ngModel)]="item.writer" id="writer" name="writer" type="text" placeholder="نویسنده">
+        <input [disabled]="state=='remove'" [(ngModel)]="item.publisher" id="publisher" name="publisher" type="text"
+            placeholder="ناشر">
     </div>
     <div>
-        <input [(ngModel)]="item.publisher" id="publisher" name="publisher" type="text" placeholder="ناشر">
+        <input [disabled]="state=='remove'" [(ngModel)]="item.price" id="price" name="price" type="text"
+            placeholder="قیمت">
     </div>
     <div>
-        <input [(ngModel)]="item.price" id="price" name="price" type="text" placeholder="قیمت">
-    </div>
-    <div>
-        <button  class="primary" type="submit">تایید</button>
+        <button class="primary" type="submit">تایید</button>
         <button (click)="cancle()" class="primary" type="button">انصراف</button>
     </div>
-    
+
 </form>
 }

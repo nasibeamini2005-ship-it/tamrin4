@@ -3,10 +3,10 @@
 <table>
     <thead>
         <tr>
+            <th>شناسه</th>
             <th>نام</th>
             <th>نام خانوادگی</th>
             <th>کدملی</th>
-            <th>تاریخ عضویت</th>
             <th></th>
         </tr>
     </thead>
@@ -18,26 +18,38 @@
             <td>{{item.lastname}}</td>
             <td> {{item.nationality}}</td>
             <td>
-                <button class="primary">ویرایش</button>
-                <button class="primary">حذف</button>
+                <button (click)="edit(item)" class="primary">ویرایش</button>
+                <button (click)="remove(item)" class="primary">حذف</button>
             </td>
         </tr>
         }
     </tbody>
 </table>
 }
-@else { <form (ngSubmit)="save()">
+@else {
+@if (state=='remove') {
+<div class="alert">
+    آیا از حذف این کتاب اطمنیان دارید؟
+</div>
+}
+<form (ngSubmit)="save()">
+
     <div>
-        <input [(ngModel)]="item.id" id="id" name="id" type="text" placeholder="شناسه">
+        <input [disabled]="state=='edit' || state=='remove'" [(ngModel)]="item.id" id="id" name="id" type="text"
+            placeholder="شناسه">
+    </div>
+
+    <div>
+        <input [disabled]="state=='remove'" [(ngModel)]="item.firstname" id="firstname" name="firstname" type="text"
+            placeholder="نام">
     </div>
     <div>
-        <input [(ngModel)]="item.firstname" id="firstname" name="firstname" type="text" placeholder="نام">
+        <input [disabled]="state=='remove'" [(ngModel)]="item.lastname" id="lastname" name="lastname" type="text"
+            placeholder="نام خانوادگی">
     </div>
     <div>
-        <input [(ngModel)]="item.lastname" id="lastname" name="lastname" type="text" placeholder="نام خانوادگی">
-    </div>
-    <div>
-        <input [(ngModel)]="item.nationality" id="nationality" name="nationality" type="text" placeholder="کد ملی">
+        <input [disabled]="state=='remove'" [(ngModel)]="item.nationality" id="nationality" name="nationality"
+            type="text" placeholder="کد ملی">
     </div>
     <div>
         <button class="primary" type="submit">تایید</button>
